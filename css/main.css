@@ -508,7 +508,6 @@ html {
 }
 
 body {
-  height: 100dvh;
   min-height: 0;
   box-sizing: border-box;
   overflow: hidden;
