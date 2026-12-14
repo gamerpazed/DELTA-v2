@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/svg-assets.js" defer></script>
+    <script type="module" src="js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <title>Main • DELTA</title>
+  </head>
+  <body>
+    <div id="wrapper" class="wrapper">
+      <div class="top">
+        <div class="top-bar">
+          <div class="logo-txt">
+            <img class="logo" src="images/logo.png" />
+            <p class="txt-one">DELTA</p>
+          </div>
+          <div id="pageTitle" class="txt-two"></div>
+          <div id="tabInfo" class="txt-three"></div>
+        </div>
+        <div id="searchBar" class="search-bar">
+          <label class="search-ico">
+            <span data-icon="search"></span>
+          </label>
+          <input placeholder="Search conversations..." />
+        </div>
+        <div id="qrBar" class="qr-bar">
+          <button id="qrCode">Show QRCode</button>
+          <button id="qrScanner">Scan QRCode</button>
+        </div>
+      </div>
+
+      <div id="emptyChatList" class="mid-bar">
+        <div class="empty-logo" data-icon="contacts"></div>
+        <p class="txt-one">No chats yet</p>
+        <div class="txt-two">
+          <p>Start a conversation with your contacts.</p>
+        </div>
+      </div>
+      <div id="emptyContactList" class="mid-bar">
+        <div class="empty-logo" data-icon="contacts"></div>
+        <p class="txt-one">No contacts yet</p>
+        <div class="txt-two">
+          <p>Start a conversation with your contacts.</p>
+        </div>
+      </div>
+
+      <div id="settings" class="settings">
+        <button class="profileBtn">
+          <span class="profileIcon" data-icon="user"></span>
+          <div class="settingsInfo">
+            <div settingsName>Username</div>
+            <div settingsAbout>@Username</div>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+        <button class="settingsOpt">
+          <span class="settingsIcon" data-icon="security"></span>
+          <div class="settingsInfo">
+            <div>Account Security</div>
+            <div>Manage your password and privacy</div>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+        <button class="settingsOpt">
+          <span class="settingsIcon" data-icon="bell"></span>
+          <div class="settingsInfo">
+            <div>Notifications</div>
+            <div>Control your notifications</div>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+        <button class="settingsOpt">
+          <span class="settingsIcon" data-icon="palette"></span>
+          <div class="settingsInfo">
+            <div>Appearance</div>
+            <div>Light mode (default)</div>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+        <button class="settingsOpt">
+          <span class="settingsIcon" data-icon="info"></span>
+          <div class="settingsInfo">
+            <div>About DELTA</div>
+            <div>Version 1.0.0</div>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+        <button class="settingsOpt">
+          <span class="settingsIcon" data-icon="help"></span>
+          <div class="settingsInfo">
+            <div>Help & Support</div>
+            <div>Get help or contact us</div>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+        <button class="settingsOpt">
+          <span class="settingsIcon" data-icon="logout"></span>
+          <div class="settingsInfo">
+            <div>Log Out</div>
+            <div>Sign out of your account</div>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+      </div>
+
+      <div id="qrCodeContainer"></div>
+      <div id="qrScannerContainer">
+        <div id="reader"></div>
+        <p id="scanStatus">Ready to scan</p>
+        <div id="scanResult"></div>
+      </div>
+
+      <div id="contactPopup" class="contactPopup">
+        <span id="popupProfile" data-icon="user"></span>
+        <p id="contactStatus">Contact Found</p>
+        <p id="contactUserName" class="contactUserName">Kingford</p>
+        <div id="userID" class="userID">ID : Guest</div>
+        <button id="addContact">Add to Contacts</button>
+        <button id="contactReject">Cancel</button>
+      </div>
+
+      <div class="bottom-bar">
+        <button id="chatsBtn" class="chatsBtn">
+          <span id="chatsSvg" data-icon="chats"></span>
+          Chats
+        </button>
+        <button id="contactsBtn">
+          <span id="ContactsSvg" data-icon="contacts"></span>
+          Contacts
+        </button>
+        <button id="settingsBtn">
+          <span id="settingsSvg " data-icon="settings"></span>
+          Settings
+        </button>
+      </div>
+    </div>
+
+    <div id="contactWrapper" class="contactWrapper">
+      <div class="contactHeader">
+        <div class="userContact">
+          <button id="backBtn">
+            <span class="backBtn" data-icon="arrowLeft"></span>
+          </button>
+          <span class="userPic" data-icon="user"></span>
+          <div>
+            <p class="contactName"></p>
+            <p class="onlineStatus">Offline</p>
+          </div>
+        </div>
+        <button>
+          <span class=menuBtn data-icon="menu"></span>
+        </button>
+      </div>
+
+      <div id="chatArea"></div>
+
+      <form class="messageForm" id="messageForm">
+        <span class="upload" data-icon="upload"></span>
+        <input class="messageInput" type="text" id="messageInput" placeholder="Type a message..." />
+        <button class="send" type="submit">
+          <span data-icon="send"></span>
+        </button>
+      </form>
+    </div>
+    
+  </body>
+</html>

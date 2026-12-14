@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/signup.css" />
+    <script src="js/signup.js" defer></script>
+    <script src="js/svg-assets.js" defer></script>
+    <title>Sign Up • DELTA</title>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="header">
+        <img class="logo" src="images/logo.png">
+        <span class="txt-one">DELTA</span>
+        <p class="txt-two">Connect • Chat • Share</p>
+        <div>
+          <p class="txt-three">
+          Stay connected with everyone.
+          </p>
+        </div>
+      </div>
+      <div class="form-box">
+        <div class="adt">
+          <p class="txt-one">Create Account</p>
+          <p class="txt-two">Join DELTA and start messaging</p>
+        </div>
+        <form id="form">
+          <div class="int">
+            <label class="svg" for="username" data-icon="user"></label>
+            <input type="text" id="username" placeholder="Username">
+          </div>
+          <div class="int">
+            <label class="svg" for="email" data-icon="mail"></label>
+            <input type="email" id="email" placeholder="Email">
+          </div>
+          <div class="int">
+            <label class="svg" for="password" data-icon="lock"></label>
+            <input type="password" id="password" placeholder="Password">
+            <button class="eye" id="eyeOneBtn" type="button">
+              <span id="eyeOne" data-icon="eyeOn"></span>
+            </button>
+          </div>
+          <div class="int">
+            <label class="svg" for="confirmPassword" data-icon="lock"></label>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password">
+            <button class="eye" id="eyeTwoBtn" type="button">
+              <span id="eyeTwo" data-icon="eyeOn"></span>
+            </button>
+          </div>
+          <div class="Btn">
+            <button class="signupBtn" type="submit">Create Account</button>
+          </div>
+          <p class="signupError" id="signupError"></p>
+        </form>
+        <p>
+          Already have an account? <a href="signin.html">Sign In</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
