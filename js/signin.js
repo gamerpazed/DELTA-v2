@@ -1,74 +1,104 @@
+const API_URL = "https://delta-v2-ty3y.onrender.com";
 
 const form = document.querySelector("#form");
-const _email = document.querySelector("#email");
-const _password = document.querySelector("#password");
-const signinMessage = document.querySelector("#signupError");
+const email = document.querySelector("#email");
+const password = document.querySelector("#password");
+const signupError = document.querySelector("#signupError");
+
 const eyeOneBtn = document.querySelector("#eyeOneBtn");
 const eyeOne = document.querySelector("#eyeOne");
 
-const API_URL = "https://delta-v2-ty3y.onrender.com";
 
-// PASSWORD VISIBILITY
-eyeOneBtn.onclick = function () {
-  if (_password.type === "password") {
-    _password.type = "text";
-    eyeOne.innerHTML = icons.eyeOff;
-  } else {
-    _password.type = "password";
-    eyeOne.innerHTML = icons.eyeOn;
-  }
-};
+/*---------- PASSWORD VISIBILITY ----------*/
 
-// FORM SUBMISSION
-form.addEventListener("submit", async function (event) {
-  event.preventDefault();
+eyeOneBtn.addEventListener("click", function () {
 
-  const userEmail = _email.value.trim();
-  const password = _password.value;
-
-  if (!userEmail || !password) {
-    signinMessage.style.display = "block";
-    signinMessage.textContent = "Please fill in all fields.";
-    return;
-  }
-
-  const signinData = {
-    email: userEmail,
-    password: password
-  };
-
-  signinMessage.style.display = "none";
-
-  try {
-    const response = await fetch(`${API_URL}/login`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      credentials: "include",
-      body: JSON.stringify(signinData)
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Signin failed.");
+    if (password.type === "password") {
+        password.type = "text";
+        eyeOne.src = "images/eye-on.svg";
+    } else {
+        password.type = "password";
+        eyeOne.src = "images/eye-off.svg";
     }
 
-    const userDetails = result.user;
+});
 
-    localStorage.setItem(
-      "currentUser",
-      JSON.stringify(userDetails)
-    );
 
-    window.location.href = "main.html";
+/*---------- SIGN IN ----------*/
 
-  } catch (error) {
-    console.error("Signin error:", error);
+form.addEventListener("submit", async function (event) {
 
-    signinMessage.style.display = "block";
-    signinMessage.textContent =
-      error.message || "Unable to connect to the server.";
-  }
+    event.preventDefault();
+
+    signupError.textContent = "";
+
+    const signinData = {
+        email: email.value.trim(),
+        password: password.value
+    };
+
+    try {
+
+        const response = await fetch(`${API_URL}/login`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            credentials: "include",
+
+            body: JSON.stringify(signinData)
+
+        });
+
+
+        // Read the response as text first.
+        const responseText = await response.text();
+
+        console.log("Server response:", response.status, responseText);
+
+
+        // Convert the response to JSON.
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch (error) {
+            throw new Error(
+                "The server returned an empty or invalid response."
+            );
+        }
+
+
+        // Check whether sign-in was successful.
+        if (!response.ok || !result.success) {
+
+            signupError.textContent =
+                result.message || "Sign in failed.";
+
+            return;
+        }
+
+
+        // Save the logged-in user.
+        localStorage.setItem(
+            "currentUser",
+            JSON.stringify(result.user)
+        );
+
+
+        // Open the main page.
+        window.location.href = "main.html";
+
+
+    } catch (error) {
+
+        console.error("Sign in error:", error);
+
+        signupError.textContent = error.message;
+
+    }
+
 });
