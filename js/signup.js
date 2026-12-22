@@ -1,3 +1,4 @@
+
 const form = document.querySelector("#form");
 const signupMessage = document.querySelector("#signupError");
 const username = document.querySelector("#username");
@@ -19,6 +20,7 @@ eyeOneBtn.onclick = function () {
     eyeOne.innerHTML = icons.eyeOn;
   }
 };
+
 eyeTwoBtn.onclick = function () {
   if (confirmPassword.type === "password") {
     confirmPassword.type = "text";
@@ -28,9 +30,11 @@ eyeTwoBtn.onclick = function () {
     eyeTwo.innerHTML = icons.eyeOn;
   }
 };
+
 // PASSWORD MATCHING
 password.addEventListener("input", checkPassword);
 confirmPassword.addEventListener("input", checkPassword);
+
 function checkPassword() {
   if (
     password.value !== "" &&
@@ -42,32 +46,37 @@ function checkPassword() {
     confirmPassword.style.borderColor = "#7189E8";
   }
 }
+
 // INPUT RESTRICTIONS
 username.addEventListener("input", function () {
-  this.value = this.value.replace(/^\s+/, "");
   this.value = this.value.replace(/\s/g, "");
 });
-email.addEventListener("input", function () {
-  this.value = this.value.replace(/^\s+/, "");
-});
-password.addEventListener("input", function () {
-  this.value = this.value.replace(/^\s+/, "");
-});
-confirmPassword.addEventListener("input", function () {
-  this.value = this.value.replace(/^\s+/, "");
+
+useremail.addEventListener("input", function () {
+  this.value = this.value.trimStart();
 });
 
-// FORM SUBMISSION TO SERVER
+password.addEventListener("input", function () {
+  this.value = this.value.trimStart();
+});
+
+confirmPassword.addEventListener("input", function () {
+  this.value = this.value.trimStart();
+});
+
+// FORM SUBMISSION
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
-  const userName = username.value;
-  const userEmail = email.value;
+
+  const userName = username.value.trim();
+  const userEmail = useremail.value.trim();
   const _password = password.value;
   const _confirmPassword = confirmPassword.value;
-  const passwordCheck = _password === _confirmPassword;
-  if (userName.length <= 3) {
+
+  if (userName.length < 3) {
     signupMessage.style.display = "block";
-    signupMessage.textContent = "Username must have at least 3 characters.";
+    signupMessage.textContent =
+      "Username must have at least 3 characters.";
     return;
   }
 
@@ -79,36 +88,45 @@ form.addEventListener("submit", async function (event) {
 
   if (_password.length < 8) {
     signupMessage.style.display = "block";
-    signupMessage.textContent = "Password must have at least 8 characters.";
+    signupMessage.textContent =
+      "Password must have at least 8 characters.";
     return;
   }
-  if (passwordCheck) {
-    signupMessage.style.display = "none";
-    const signupData = {
-      userName,
-      userEmail,
-      password: _password,
-    };
-    console.log(signupData);
-    try {
-      const response = await fetch("https://delta-chat-backend2.onrender.com/signup", {
+
+  signupMessage.style.display = "none";
+
+  const signupData = {
+    username: userName,
+    email: userEmail,
+    password: _password
+  };
+
+  try {
+    const response = await fetch(
+      "https://delta-chat-backend2.onrender.com/register",
+      {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/json"
         },
-        body: JSON.stringify(signupData),
-      });
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(result.message || "Signup failed");
+        body: JSON.stringify(signupData)
       }
-      alert("ACCOUNT CREATED SUCCESSFULLY");
-      window.location.href = "signin.html";
-    } catch (error) {
-      console.error("SIGNUP ERROR:", error);
-      alert(error.message);
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Signup failed.");
     }
-  } else {
-    alert("PASSWORDS DO NOT MATCH");
+
+    alert("ACCOUNT CREATED SUCCESSFULLY");
+    window.location.href = "signin.html";
+
+  } catch (error) {
+    console.error("SIGNUP ERROR:", error);
+
+    signupMessage.style.display = "block";
+    signupMessage.textContent =
+      error.message || "Unable to connect to the server.";
   }
 });
