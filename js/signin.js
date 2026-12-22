@@ -1,3 +1,4 @@
+
 const form = document.querySelector("#form");
 const _email = document.querySelector("#email");
 const _password = document.querySelector("#password");
@@ -5,51 +6,69 @@ const signinMessage = document.querySelector("#signupError");
 const eyeOneBtn = document.querySelector("#eyeOneBtn");
 const eyeOne = document.querySelector("#eyeOne");
 
+const API_URL = "https://delta-v2-ty3y.onrender.com";
 
 // PASSWORD VISIBILITY
 eyeOneBtn.onclick = function () {
-  if (password.type === "password") {
-    password.type = "text";
+  if (_password.type === "password") {
+    _password.type = "text";
     eyeOne.innerHTML = icons.eyeOff;
   } else {
-    password.type = "password";
+    _password.type = "password";
     eyeOne.innerHTML = icons.eyeOn;
   }
 };
 
-// FORM SUBMISSION TO SERVER
+// FORM SUBMISSION
 form.addEventListener("submit", async function (event) {
   event.preventDefault();
-  const userEmail = _email.value;
+
+  const userEmail = _email.value.trim();
   const password = _password.value;
+
+  if (!userEmail || !password) {
+    signinMessage.style.display = "block";
+    signinMessage.textContent = "Please fill in all fields.";
+    return;
+  }
+
   const signinData = {
     email: userEmail,
-    password,
+    password: password
   };
+
+  signinMessage.style.display = "none";
+
   try {
-    const response = await fetch("https://delta-chat-backend2.onrender.com/signin", {
+    const response = await fetch(`${API_URL}/login`, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type": "application/json"
       },
-      body: JSON.stringify(signinData),
+      credentials: "include",
+      body: JSON.stringify(signinData)
     });
+
     const result = await response.json();
-    console.log(result); // TESTING
+
     if (!response.ok) {
-      throw new Error(result.message || "Signin failed");
+      throw new Error(result.message || "Signin failed.");
     }
-    // GET USER DETAILS FROM SERVER
+
     const userDetails = result.user;
 
-    // SAVE USER DATA
-    localStorage.setItem("currentUser", JSON.stringify(userDetails));
+    localStorage.setItem(
+      "currentUser",
+      JSON.stringify(userDetails)
+    );
 
-    // OPEN DELTA
     window.location.href = "main.html";
+
   } catch (error) {
     console.error("Signin error:", error);
+
     signinMessage.style.display = "block";
-    signinMessage.textContent = error.message;
+    signinMessage.textContent =
+      error.message || "Unable to connect to the server.";
   }
 });
