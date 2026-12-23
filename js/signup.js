@@ -103,7 +103,7 @@ form.addEventListener("submit", async function (event) {
 
   try {
     const response = await fetch(
-      "https://delta-chat-backend2.onrender.com/register",
+      "https://delta-chat-backend1.onrender.com/register",
       {
         method: "POST",
         headers: {
