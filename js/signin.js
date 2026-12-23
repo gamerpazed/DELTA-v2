@@ -1,4 +1,4 @@
-const API_URL = "https://delta-v2-ty3y.onrender.com";
+const API_URL = "https://delta-chat-backend1.onrender.com";
 
 const form = document.querySelector("#form");
 const email = document.querySelector("#email");
